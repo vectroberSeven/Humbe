@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Humbe · Un viaje emocional | Fan site</title>
+    <meta name="description" content="Una experiencia íntima y artística inspirada en la música de Humbe. Recorre su universo onírico entre álbumes, letras y sensibilidad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome para íconos del reproductor y generales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<!-- Reproductor de música de fondo -->
+<div id="musicPlayer" class="music-player">
+    <audio id="bgAudio" loop preload="auto">
+        <source src="Confieso.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    <button id="playPauseBtn" class="music-btn" title="Reproducir/Pausar">
+        <i class="fas fa-play"></i>
+    </button>
+    <button id="muteBtn" class="music-btn" title="Silenciar/Activar sonido">
+        <i class="fas fa-volume-up"></i>
+    </button>
+</div>
+
+<section class="chapter hero">
+    <div class="hero-clouds" id="heroClouds"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">un universo emocional</div>
+            <h1>Humbe · <br>Dueño del Cielo</h1>
+            <p>Una travesía entre sueños, nostalgia y pop alternativo. Déjate llevar por la sensibilidad de sus letras y la atmósfera de sus melodías.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <a href="#bio" style="background: #d9e6ff; color: #2c4c7c; padding: 0.6rem 1.5rem; border-radius: 2rem; text-decoration: none; font-weight: 500;">comenzar viaje <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>explora capítulo a capítulo</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<section id="bio" class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Humberto Rodríguez Terrazas</h2>
+        <div class="bio-grid">
+            <div class="bio-text">
+                <p><strong>Humbe</strong> nació el 11 de noviembre de 2000 en Monterrey, México. Su música nace del piano que aprendió a tocar por sí mismo en casa de su abuela, y desde entonces construye un puente entre la introspección y la universalidad. Sus letras hablan de resiliencia, amor y la belleza de lo frágil.</p>
+                <div class="bio-quote">“La música es el lenguaje de lo que no podemos decir en palabras”</div>
+                <p>Nominado al Latin GRAMMY como Mejor Nuevo Artista (2021), ganador del MTV MIAW y con múltiples discos de oro. Tras su paso por Sony Music, fundó su propio sello independiente: <strong>PARASIEMPRE.wav</strong>. Su arte es un refugio para quienes buscan emociones genuinas.</p>
+            </div>
+            <div class="bio-image">
+                <img src="humbe.jpg" alt="Humbe">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Influencias y primeros años</h2>
+        <div class="influencias-grid">
+            <div class="influencia-card">
+                <img class="influencia-imagen" src="Frank Ocean.jpg" alt="Frank Ocean">
+                <div class="influencia-artista">Frank Ocean</div><p>"Me enseñó la belleza de la ambigüedad emocional"</p></div>
+
+            <div class="influencia-card">
+                <img class="influencia-imagen" src="rosalia.jpg" alt="Frank Ocean">
+                <div class="influencia-artista">Rosalía</div><p>"Me hizo creer en la expresión sin géneros"</p></div>
+
+            <div class="influencia-card">
+                <img class="influencia-imagen" src="juangabriel.jpg" alt="Frank Ocean">
+                <div class="influencia-artista">Juan Gabriel</div><p>"Me mostró el poder de cantar desde el alma"</p></div>
+
+            <div class="influencia-card">
+                <img class="influencia-imagen" src="Reik y Camila.jpg" alt="Frank Ocean">
+                <div class="influencia-artista">Reik y Camila</div><p>El pop mexicano que escuchaba desde niño</p></div>
+
+        </div>
+        <p style="margin-top: 2rem; color: #2c4e6e;">A los nueve años, por insistencia de su padre, comenzó a aprender piano y también toca guitarra y ukelele. Su interés por la música se fortaleció al interpretar canciones de Journey. En 2017, a los 16 años, autoeditó su álbum debut <strong>Sonámbulo</strong>.</p>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Línea del tiempo · evolución</h2>
+        <div class="timeline">
+            <div class="timeline-item"><div class="timeline-year">2017</div><div><strong>Sonámbulo</strong> — su álbum debut independiente, grabado entre Los Ángeles y Monterrey. Apenas 16 años. Recibe el «Premio Revelación Juvenil».</div></div>
+            <div class="timeline-item"><div class="timeline-year">2021</div><div><strong>Entropía / Aurora</strong> — doble lanzamiento que lo posiciona en la escena nacional. Nominación al Latin GRAMMY. Gana Artista Emergente en MTV MIAW.</div></div>
+            <div class="timeline-item"><div class="timeline-year">2023</div><div><strong>Esencia</strong> — el fenómeno "Fantasmas" supera los 115M streams. Gira sold out.</div></div>
+            <div class="timeline-item"><div class="timeline-year">2024</div><div><strong>Armagedón</strong> — su primer trabajo independiente. Incluido en "25 artistas del futuro" por Rolling Stone.</div></div>
+            <div class="timeline-item"><div class="timeline-year">2025</div><div><strong>Dueño del Cielo</strong> — álbum doble grabado en Islandia. Concierto histórico en el Palacio de los Deportes (26k personas).</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Colaboraciones y proyectos especiales</h2>
+        <div class="collab-grid" id="collabGrid"></div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Discografía · cada álbum un capítulo</h2>
+        <div class="disc-grid" id="albumsGrid"></div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Canciones que habitan el alma</h2>
+        <div class="songs-grid" id="songsGrid"></div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Giras · la experiencia en vivo</h2>
+        <div class="tour-grid" id="tourGrid"></div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Premios y nominaciones</h2>
+        <div class="awards-grid">
+            <div class="award-item"><span class="award-name">Premios Grammy Latinos</span><span class="award-category">Mejor artista nuevo</span><span class="award-result">Nominado (2021)</span></div>
+            <div class="award-item"><span class="award-name">MTV MIAW</span><span class="award-category">Artista emergente</span><span class="award-result">Ganador (2021)</span></div>
+            <div class="award-item"><span class="award-name">Nickelodeon Kids' Choice Awards México</span><span class="award-category">Nuevo artista</span><span class="award-result">Ganador (2021)</span></div>
+            <div class="award-item"><span class="award-name">Premios Lo Nuestro</span><span class="award-category">Artista revelación</span><span class="award-result">Nominado (2023)</span></div>
+            <div class="award-item"><span class="award-name">Éxito SACM</span><span class="award-category">Éxito independiente ("Fantasmas")</span><span class="award-result">Ganador (2025)</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Logros y récords</h2>
+        <div class="logros-grid">
+            <div class="logro-card"><div class="logro-numero">+2.14M</div><div class="logro-texto">unidades equivalentes AMPROFON</div></div>
+            <div class="logro-card"><div class="logro-numero">9.1M</div><div class="logro-texto">oyentes mensuales Spotify</div></div>
+            <div class="logro-card"><div class="logro-numero">6</div><div class="logro-texto">álbumes de estudio</div></div>
+            <div class="logro-card"><div class="logro-numero">1</div><div class="logro-texto">nominación Latin GRAMMY</div></div>
+            <div class="logro-card"><div class="logro-numero">26k</div><div class="logro-texto">concierto Palacio de los Deportes</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <h2 class="chapter-title">Pequeños destellos · su universo</h2>
+        <div class="curiosities-grid" id="curiositiesGrid"></div>
+    </div>
+</section>
+
+<section class="chapter reveal">
+    <div class="container">
+        <div class="spotify-section">
+            <i class="fab fa-spotify" style="font-size: 2.5rem; color: #1DB954;"></i>
+            <h3 style="font-family: 'Playfair Display'; margin: 1rem 0;">Escucha la experiencia completa</h3>
+            <p>Desde "Sonámbulo" hasta "Dueño del Cielo".</p>
+            <a href="https://open.spotify.com/intl-es/artist/1b7AEdUSudOQoZF5ebUxCL" target="_blank" class="btn-spotify"><i class="fab fa-spotify"></i> Seguir en Spotify</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><i class="fas fa-cloud-moon"></i> Fan site inspirado en la música de Humbe · Selin Esperanza </p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

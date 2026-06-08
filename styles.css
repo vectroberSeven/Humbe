@@ -1,0 +1,610 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #1f2e45;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-image: url('FONNDO.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Overlay suave para legibilidad */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(1px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero {
+    background: radial-gradient(ellipse at 30% 40%, #cfe3ff, #b0caf5);
+    position: relative;
+    z-index: 2;
+}
+
+.chapter {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    backdrop-filter: none;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 0;
+    border-bottom: 1px solid rgba(140, 170, 210, 0.3);
+}
+
+.chapter:last-child {
+    border-bottom: none;
+}
+
+/* Cards con fondo semitransparente */
+.bio-grid, .timeline-item, .album-card, .song-card, .curio-card, .stat-card, .influencia-card, .collab-card, .tour-card, .award-item, .logro-card, .spotify-section {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+/* Hero nubes */
+.hero-clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero-cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 1000px;
+    filter: blur(28px);
+    animation: floatCloudHorizontal linear infinite;
+    box-shadow: 0 10px 25px rgba(255, 255, 245, 0.3);
+}
+
+@keyframes floatCloudHorizontal {
+    0% { transform: translateX(-20%) translateY(0) scale(1); opacity: 0.5; }
+    50% { opacity: 0.85; }
+    100% { transform: translateX(120%) translateY(-8%) scale(1.1); opacity: 0.4; }
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1f3a5f;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.chapter-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, #b8d0ff, #a2b9e2);
+    border-radius: 4px;
+}
+
+/* Hero Content */
+.hero-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-badge {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6f8fbf;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1f3a5f;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    color: #2c4e6e;
+    max-width: 550px;
+}
+
+.hero-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 45%;
+    max-width: 500px;
+    opacity: 0.65;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #5a7b9e;
+    font-size: 0.75rem;
+    animation: floatHint 2s infinite;
+    z-index: 10;
+}
+
+@keyframes floatHint {
+    0% { transform: translateX(-50%) translateY(0); opacity: 0.6; }
+    100% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+}
+
+/* Biografía */
+.bio-grid {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.bio-text {
+    flex: 1.2;
+}
+
+.bio-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    border-left: 4px solid #b8d0ff;
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    color: #2c4e6e;
+}
+
+.bio-image {
+    flex: 0.8;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 12px 25px -12px rgba(0,0,0,0.1);
+}
+
+.bio-image img {
+    width: 100%;
+    display: block;
+}
+
+/* Timeline */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.timeline-item {
+    border-radius: 1.5rem;
+    padding: 1.2rem 1.8rem;
+    border-left: 4px solid #b8d0ff;
+    transition: 0.2s;
+}
+
+.timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5b7fb0;
+}
+
+/* Discografía */
+.disc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+}
+
+.album-card {
+    border-radius: 1.5rem;
+    padding: 1.2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(200, 220, 250, 0.5);
+}
+
+.album-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.08);
+}
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+
+.album-spotify-link {
+    font-size: 0.8rem;
+    color: #1DB954;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+
+/* Canciones destacadas */
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.song-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border-radius: 1.5rem;
+    padding: 1rem;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.song-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 1rem;
+    object-fit: cover;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.song-info p {
+    font-size: 0.85rem;
+    color: #4a627a;
+}
+
+/* Curiosidades */
+.curiosities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.curio-card {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.curio-front {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.curio-back {
+    display: none;
+    margin-top: 1rem;
+    color: #4e6e8f;
+    font-size: 0.95rem;
+}
+
+.curio-card.active .curio-front {
+    display: none;
+}
+
+.curio-card.active .curio-back {
+    display: block;
+}
+
+/* Estadísticas e Influencias */
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.stat-card {
+    border-radius: 2rem;
+    padding: 1.5rem 2rem;
+    min-width: 160px;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #6f8fbf;
+}
+
+.influencias-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.influencia-card {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    flex: 1;
+    min-width: 200px;
+    transition: transform 0.2s;
+}
+
+.influencia-artista {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c4c7c;
+}
+
+/* Colaboraciones */
+.collab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.collab-card {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.collab-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+}
+
+.collab-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+/* Giras */
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.tour-card {
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.tour-card i {
+    font-size: 2rem;
+    color: #8aa9d4;
+    margin-bottom: 1rem;
+}
+
+/* Premios */
+.awards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.award-item {
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.award-name {
+    font-weight: 600;
+}
+
+.award-category {
+    color: #4a627a;
+}
+
+.award-result {
+    font-weight: 500;
+    color: #ffb347;
+}
+
+/* Logros */
+.logros-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.logro-card {
+    border-radius: 2rem;
+    padding: 2rem;
+    min-width: 220px;
+    text-align: center;
+}
+
+.logro-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ff8c42;
+    line-height: 1;
+}
+
+.logro-texto {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #2c4c7c;
+}
+
+/* Spotify Section */
+.spotify-section {
+    border-radius: 2rem;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.btn-spotify {
+    background: #1DB954;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #4a627a;
+    border-top: 1px solid rgba(140, 170, 210, 0.3);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Renders de Animación (Scroll reveal) */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .collab-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .tour-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .container { padding: 0 1.2rem; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-image { width: 70%; opacity: 0.3; }
+    .chapter-title { font-size: 2.2rem; }
+    .bio-grid { flex-direction: column; }
+    .song-card { flex-direction: column; text-align: center; }
+    .song-image { width: 100px; height: 100px; margin: 0 auto; }
+}
+
+/* Reproductor de música flotante */
+.music-player {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 3rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    gap: 0.8rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid rgba(200, 220, 250, 0.6);
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #2c4c7c;
+    transition: transform 0.2s, color 0.2s;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    color: #1DB954;
+}
+
+/* Imágenes en tarjetas de influencias */
+.influencia-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.influencia-imagen {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+    border: 2px solid rgba(200, 220, 250, 0.6);
+}
